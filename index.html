@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payoo Mobile App</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center">
+
+      <div class=" w-[360px] h-[260px] bg-[url(./assets/bg.png)] bg-cover flex justify-center items-center">
+
+        <img src="assets/Group.png" alt="">
+
+      </div>
+
+      <!-- Login-->
+      <form
+        class=" w-[310px] bg-white rounded-3xl shadow-lg p-7"
+      >
+        <label class="font-semibold text-lg mb-5 block"> Mobile Number </label>
+
+        <input
+          type="text"
+          placeholder="Enter your number"
+          class="input input-bordered bg-gray-100 rounded-full w-full border-none focus:outline-none mb-5"
+          id="mobile-number"
+        />
+
+        
+        <label class="font-semibold text-lg mb-2 block"> 4 Digit Pin </label>
+
+        <input
+          type="password"
+          maxlength="4"
+          placeholder="Enter 4 Digit Pin"
+          class="input input-bordered bg-gray-100 rounded-full w-full border-none focus:outline-none mb-6"
+          id="pin-number"
+        />
+
+        
+        <button
+          class="btn w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white border-none text-lg"
+          id="loginButton"
+        >
+          Login
+        </button>
+      </div>
+    </form>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

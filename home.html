@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payoo Home</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen flex justify-center items-center">
+    <div
+      class="w-[430px] min-h-[850px] bg-white rounded-3xl shadow-xl overflow-hidden"
+    >
+      <div class="flex justify-between items-center px-6 py-5">
+        <div class="flex items-center gap-3">
+          <img src="./assets/Group.png" class="w-12" />
+
+          <div>
+            <h2 class="text-3xl font-bold">
+              $<span id="current-balance">45000</span>
+            </h2>
+            <p class="text-gray-500">Available Balance</p>
+          </div>
+        </div>
+
+        <button class="btn btn-outline rounded-xl">Log Out</button>
+      </div>
+
+      <hr />
+
+      <section id="home-section" class="p-6">
+        <h1 class="text-4xl font-bold mb-3">🔥 Welcome to Payooo!</h1>
+
+        <p class="text-gray-500 mb-8 leading-8">
+          Enjoy easy and convenient financial services with us.
+          <br />
+          Cashout charge is low and secure.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div
+            id="add-money-card"
+            class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
+          >
+            <img src="./assets/money1.png" class="w-12" />
+
+            <p id="add-money-card" class="font-medium">Add Money</p>
+          </div>
+
+          <div
+            class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
+          >
+            <img src="./assets/send1.png" class="w-12" />
+
+            <p class="font-medium">Cashout</p>
+          </div>
+
+          <div
+            id="transfer-money-btn1"
+            class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
+          >
+            <img src="./assets/purse1.png" class="w-12" />
+
+            <p class="font-medium text-center" id="transfer-money-btn1">
+              Transfer Money
+            </p>
+          </div>
+
+          <div
+            class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
+          >
+            <img src="./assets/bonus1.png" class="w-12" />
+
+            <p class="font-medium">Get Bonus</p>
+          </div>
+
+          <div
+            class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
+          >
+            <img src="./assets/wallet1.png" class="w-12" />
+
+            <p class="font-medium">Pay Bill</p>
+          </div>
+
+          <div
+            class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
+          >
+            <img src="./assets/transaction1.png" class="w-12" />
+
+            <p class="font-medium">Transactions</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="add-money-section" class="hidden p-6">
+        <h2 class="text-3xl font-bold mb-6">Add Money</h2>
+
+        <div class="bg-white border border-gray-200 rounded-3xl p-6">
+          <!-- Bank -->
+
+          <label class="font-semibold mb-2 block"> Select A Bank </label>
+
+          <select
+            id="bank-name"
+            class="select bg-gray-100 border-none rounded-full w-full mb-5"
+          >
+            <option disabled selected>Select Bank</option>
+
+            <option>BRAC Bank</option>
+            <option>DBBL</option>
+            <option>City Bank</option>
+            <option>Islami Bank</option>
+          </select>
+
+          <label class="font-semibold mb-2 block"> Bank Account Number </label>
+
+          <input
+            id="account-number"
+            type="text"
+            placeholder="Enter 11 digit account number"
+            class="input bg-gray-100 rounded-full border-none w-full mb-5"
+          />
+
+          <label class="font-semibold mb-2 block"> Amount to Add </label>
+
+          <input
+            id="amount-number"
+            type="number"
+            placeholder="Add Amount"
+            class="input bg-gray-100 rounded-full border-none w-full mb-5"
+          />
+
+          <label class="font-semibold mb-2 block"> Pin Number </label>
+
+          <input
+            id="pin-number"
+            type="password"
+            maxlength="4"
+            placeholder="Enter 4 digit pin number"
+            class="input bg-gray-100 rounded-full border-none w-full mb-8"
+          />
+
+          <button
+            id="add-money"
+            class="btn btn-primary rounded-full w-full text-lg"
+          >
+            Add Money
+          </button>
+        </div>
+      </section>
+      <section id="transfer-money-section" class="hidden p-6">
+        <h2 class="text-3xl font-bold mb-6">Transfer Money</h2>
+
+        <div class="bg-white border border-gray-200 rounded-3xl p-6">
+          <label class="font-semibold mb-2 block"> User Account Number </label>
+
+          <input
+            id="transfer-account-number"
+            type="text"
+            placeholder="Enter 11 digit account number"
+            class="input bg-gray-100 rounded-full border-none w-full mb-5"
+          />
+
+          <label class="font-semibold mb-2 block"> Amount </label>
+
+          <input
+            id="transfer-amount"
+            type="number"
+            placeholder="Enter amount to transfer"
+            class="input bg-gray-100 rounded-full border-none w-full mb-5"
+          />
+
+          <label class="font-semibold mb-2 block"> Pin Number </label>
+
+          <input
+            id="transfer-pin"
+            type="password"
+            maxlength="4"
+            placeholder="Enter 4 digit pin number"
+            class="input bg-gray-100 rounded-full border-none w-full mb-8"
+          />
+
+          <button
+            id="transfer-money-btn"
+            class="btn btn-primary rounded-full w-full text-lg"
+          >
+            Send Now
+          </button>
+        </div>
+      </section>
+    </div>
+    <script src="./home.js"></script>
+    <script src="./transfer.js"></script>
+  </body>
+</html>
