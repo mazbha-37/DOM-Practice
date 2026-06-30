@@ -3,21 +3,22 @@
 document
   .getElementById("transfer-money-btn1")
   .addEventListener("click", function () {
-    document
-      .getElementById("transfer-money-section")
-      .classList.toggle("hidden");
+    const section = document.getElementById("transfer-money-section");
+    const wasHidden = section.classList.contains("hidden");
+
+    hideAllSections();
+
+    if (wasHidden) {
+      section.classList.remove("hidden");
+    }
   });
 
 document
   .getElementById("transfer-money-btn")
   .addEventListener("click", function () {
-    const transferAccount = parseInt(
-      document.getElementById("transfer-account-number").value,
-    );
-    const transferAmount = parseInt(
-      document.getElementById("transfer-amount").value,
-    );
-    const pinNumber = parseInt(document.getElementById("transfer-pin").value);
+    const transferAccount = getInputValueNumber("transfer-account-number");
+    const transferAmount = getInputValueNumber("transfer-amount");
+    const pinNumber = getInputValueNumber("transfer-pin");
 
     if (validPin !== pinNumber) {
       alert("Please enter a valid Pin");
@@ -30,11 +31,10 @@ document
     }
 
     // console.log(transferAccount, transferAmount, pinNumber);
-    const currentBalance = parseInt(
-      document.getElementById("current-balance").innerText,
-    );
+    const currentBalance = getInputValueText("current-balance");
 
     const newBalance = currentBalance - transferAmount;
+    addTransaction("Transfer Money", transferAmount);
 
     document.getElementById("current-balance").innerText = newBalance;
   });

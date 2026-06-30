@@ -90,6 +90,7 @@
           </div>
 
           <div
+            id="transaction-card"
             class="border border-gray-200 rounded-2xl h-36 flex flex-col justify-center items-center gap-3 cursor-pointer hover:shadow-md transition"
           >
             <img src="./assets/transaction1.png" class="w-12" />
@@ -195,8 +196,17 @@
           </button>
         </div>
       </section>
+      <section id="transaction-section" class="p-6 hidden">
+        <div class="flex justify-between items-center mb-5">
+          <h2 class="text-3xl font-bold">Transaction History</h2>
+        </div>
+
+        <div id="transaction-container" class="space-y-4"></div>
+      </section>
     </div>
     <script src="./home.js"></script>
     <script src="./transfer.js"></script>
+    <script src="./script.js"></script>
+    <script src="./transaction.js"></script>
   </body>
 </html>

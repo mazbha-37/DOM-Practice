@@ -2,7 +2,14 @@ document
   .getElementById("add-money-card")
   .addEventListener("click", function (e) {
     e.preventDefault();
-    document.getElementById("add-money-section").classList.toggle("hidden");
+    const section = document.getElementById("add-money-section");
+    const wasHidden = section.classList.contains("hidden");
+
+    hideAllSections();
+
+    if (wasHidden) {
+      section.classList.toggle("hidden");
+    }
   });
 
 const validPin = 1234;
@@ -33,6 +40,8 @@ document.getElementById("add-money").addEventListener("click", function (e) {
   }
 
   const newBalance = currentBalance + amountNumber;
+
+  addTransaction("Added Money", amountNumber);
   //   console.log(newBalance);
 
   document.getElementById("current-balance").innerText = newBalance;

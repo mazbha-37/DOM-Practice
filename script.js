@@ -1,4 +1,16 @@
+function getInputValueNumber(id) {
+  return parseInt(document.getElementById(id).value);
+}
 
+function getInputValueText(id) {
+  return parseInt(document.getElementById(id).innerText);
+}
+
+function hideAllSections() {
+  document.getElementById("add-money-section").classList.add("hidden");
+  document.getElementById("transfer-money-section").classList.add("hidden");
+  document.getElementById("transaction-section").classList.add("hidden");
+}
 
 document.getElementById("loginButton").addEventListener("click", function (e) {
   e.preventDefault();
